@@ -41,7 +41,7 @@ npm run build
 - Scroll-driven scene: `components/immersive/PortfolioScene.tsx` and `lib/scene-timeline.mjs`
 - Case studies: `app/work/[slug]/page.tsx`
 - Project media and provenance: `public/projects/ASSETS.md`
-- Canonical CV source: the adjacent RenderCV project, `rendercv_output/nyasha_hama_cv.yaml`
+- Canonical CV source: the adjacent RenderCV project, `rendercv_output/2026-12-14/Nyasha_Hama_CV.yaml`
 - Systems/backend CV variant: `rendercv_output/nyasha_hama_cv_systems.yaml` and its separately rendered PDF
 - Downloadable CV: `public/nyasha_hama_cv.pdf`
 

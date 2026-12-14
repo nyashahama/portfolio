@@ -99,7 +99,7 @@ test("publishes the finalized CV artifact", () => {
 
   assert.equal(
     digest,
-    "391f56a2b3ada5db8649906fcfabeccea36b60222c4ad6a22cb5e2919c967d0a",
+    "3a5b3694b5410bbc472db703d6ab0451dbecc5a9b752796ba8ea5a46db1aae95",
   );
   assert.match(data, /resume: "\/nyasha_hama_cv\.pdf"/);
 });
