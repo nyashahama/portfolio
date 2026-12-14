@@ -47,13 +47,16 @@ test("leads from the visual introduction into the product evidence", () => {
   assert.doesNotMatch(page, /BlogSection/);
 });
 
-test("keeps the selected product, systems, and Java project routes", () => {
+test("leads with the products I own, then systems and supporting work", () => {
   const projects = data.slice(
     data.indexOf("projects:"),
     data.indexOf("skills:"),
   );
 
   for (const name of [
+    "CaseBaton",
+    "DuctDelta",
+    "OrderRail",
     "ClinicPulse",
     "StrataHQ",
     "TxProof",
@@ -71,7 +74,13 @@ test("keeps the selected product, systems, and Java project routes", () => {
     assert.doesNotMatch(projects, new RegExp(removed));
   }
 
-  assert.equal((projects.match(/\n\s+name: /g) ?? []).length, 4);
+  assert.equal((projects.match(/\n\s+name: /g) ?? []).length, 7);
+  assert.ok(
+    projects.indexOf('name: "CaseBaton"') < projects.indexOf('name: "DuctDelta"') &&
+      projects.indexOf('name: "DuctDelta"') < projects.indexOf('name: "OrderRail"') &&
+      projects.indexOf('name: "OrderRail"') < projects.indexOf('name: "ClinicPulse"'),
+    "CaseBaton, DuctDelta and OrderRail lead the selected work",
+  );
 });
 
 test("uses the CV skill taxonomy without invented proficiency scores", () => {

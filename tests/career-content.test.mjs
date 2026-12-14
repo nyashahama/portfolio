@@ -17,9 +17,9 @@ test("the systems project exposes an inspectable bounded failure story", () => {
 });
 
 test("product maturity remains explicit in public case studies", () => {
-  for (const slug of ["clinicpulse", "stratahq"]) {
+  for (const slug of ["casebaton", "ductdelta", "orderrail", "clinicpulse", "stratahq"]) {
     const project = getProjectBySlug(slug);
     assert.ok(project);
-    assert.match(project.caseStudy.limitations, /demo|seeded|alpha|beta/i);
+    assert.match(project.caseStudy.limitations, /demo|seeded|alpha|beta|pilot|synthetic/i);
   }
 });

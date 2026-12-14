@@ -87,7 +87,7 @@ export default function ExperienceSection() {
           </div>
         </article>
         <div className="mt-8 border-l-2 border-cyber-cyan pl-5">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-cyber-cyan">Current confidential work</p>
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-cyber-cyan">Current freelance work</p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-cyber-muted">{PORTFOLIO.confidentialWork}</p>
         </div>
       </div>

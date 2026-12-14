@@ -4,9 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nyashahama.xyz"),
   alternates: { canonical: "/" },
-  title: "Nyasha Hama | Software Engineer — Product & Backend Systems",
+  title: "Nyasha Hama | Software Engineer — Product & Backend",
   description:
-    "Software engineer building operational products and reliable backend systems, from offline reporting and payment review to bounded failure testing.",
+    "Product and backend engineer. I own CaseBaton, theatre coordination for private hospitals, DuctDelta, field diagnosis for HVAC/R technicians, and OrderRail, wholesale order intake.",
   keywords: [
     "Nyasha Hama",
     "Software Engineer",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     "Cape Town",
   ],
   openGraph: {
-    title: "Nyasha Hama | Software Engineer — Product & Backend Systems",
+    title: "Nyasha Hama | Software Engineer — Product & Backend",
     description:
-      "Operational products, backend systems, and inspectable correctness work across ClinicPulse, StrataHQ, TxProof, Turso, and CrossHair.",
+      "Products I own end to end: CaseBaton, DuctDelta and OrderRail, plus correctness work across TxProof, Turso and CrossHair.",
     url: "/",
     siteName: "Nyasha Hama",
     type: "website",

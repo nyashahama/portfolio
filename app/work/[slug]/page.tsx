@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, PORTFOLIO } from "@/lib/data";
+import OrderRailVisual from "@/components/OrderRailVisual";
 import SystemsTraceVisual from "@/components/SystemsTraceVisual";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,9 @@ export default async function WorkDetail({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
   const caseHeading = {
+    casebaton: "Fill the slot without losing either booking.",
+    ductdelta: "A diagnosis that survives no signal.",
+    orderrail: "Order intake that asks before it guesses.",
     clinicpulse: "Field reporting that can recover.",
     stratahq: "Reconciliation when a reference is ambiguous.",
     "tx-proof": "Turn uncertainty into a replayable case.",
@@ -51,9 +55,16 @@ export default async function WorkDetail({ params }: Props) {
           <p className="eyebrow">SELECTED WORK / {project.id} / {project.status.toUpperCase()}</p>
           <h1>{project.name}<span>.</span></h1>
           <p className="case-lead">{project.tagline}</p>
-          <div className="case-hero-bottom"><span>{project.slug === "tx-proof" ? "SYSTEMS & CORRECTNESS" : project.slug === "ecommerce-search-backend" ? "BACKEND STUDY" : "PRODUCT & ENGINEERING"}</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="case-hero-bottom"><span>{project.slug === "tx-proof" ? "SYSTEMS & CORRECTNESS" : project.slug === "ecommerce-search-backend" ? "BACKEND STUDY" : project.featured ? "PRODUCT I OWN END TO END" : "PRODUCT & ENGINEERING"}</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
-        {(project.slug === "clinicpulse" || project.slug === "stratahq") ? (
+        {project.image ? (
+          <div className="case-image">
+            <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} priority />
+            <p>{project.image.caption}</p>
+          </div>
+        ) : project.slug === "orderrail" ? (
+          <div className="case-orderrail-visual"><OrderRailVisual /></div>
+        ) : (project.slug === "clinicpulse" || project.slug === "stratahq") ? (
           <div className="case-image">
             <Image
               src={project.slug === "clinicpulse" ? "/projects/clinicpulse-concept.png" : "/projects/stratahq-dashboard.png"}
@@ -67,6 +78,14 @@ export default async function WorkDetail({ params }: Props) {
         ) : project.slug === "tx-proof" ? (
           <div className="case-systems-visual"><SystemsTraceVisual /></div>
         ) : <div className="case-search-visual" aria-label="Diagram showing four comparative search methods"><span>SQL LIKE</span><span>POSTGRES FULL TEXT</span><strong>SEARCH × 4</strong><span>IN MEMORY</span><span>OPENSEARCH</span></div>}
+        {project.slug === "casebaton" && (
+          <div className="case-product-evidence is-single" aria-label="CaseBaton demo capture">
+            <figure>
+              <Image src="/projects/casebaton-today.webp" alt="CaseBaton clerk's Today screen with a 14:30 callback and a separate case on hold while the hospital checks a booking" width={1440} height={900} sizes="(max-width: 800px) 100vw, 70vw" />
+              <figcaption>THEATRE CLERK / TODAY · FICTIONAL RECORDS</figcaption>
+            </figure>
+          </div>
+        )}
         {project.slug === "clinicpulse" && (
           <div className="case-product-evidence" aria-label="ClinicPulse seeded workflow captures">
             <figure>
@@ -119,7 +138,10 @@ export default async function WorkDetail({ params }: Props) {
             <div className="case-tools"><p>TOOLS &amp; TECHNOLOGIES</p><div>{project.tech.map((item) => <span key={item}>{item}</span>)}</div></div>
             <div className="case-actions">
               {project.live && <a className="action-primary" href={project.live} target="_blank" rel="noopener noreferrer">Open live demo ↗</a>}
-              <a className="action-text" href={project.github} target="_blank" rel="noopener noreferrer">View source ↗</a>
+              {project.site && <a className={project.live ? "action-text" : "action-primary"} href={project.site} target="_blank" rel="noopener noreferrer">Visit website ↗</a>}
+              {project.github
+                ? <a className="action-text" href={project.github} target="_blank" rel="noopener noreferrer">View source ↗</a>
+                : <a className="action-text" href={"mailto:" + PORTFOLIO.email + "?subject=" + encodeURIComponent(project.name + " walkthrough")}>Private source · ask for a walkthrough ↗</a>}
             </div>
           </div>
         </div>
