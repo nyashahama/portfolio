@@ -2,9 +2,9 @@
 
 Personal portfolio for Nyasha Hama, a software engineer building operational products and reliable backend systems across React, Next.js, TypeScript, Go, PostgreSQL, and Rust.
 
-The site is intentionally evidence-led. Its cinematic introduction leads into these public proofs:
+The portfolio opens with selected projects and links to their source and supporting evidence.
 
-1. ClinicPulse and StrataHQ as self-directed product flagships
+1. Two launched products, CaseBaton for theatre scheduling and DuctDelta for HVAC/R diagnostics, followed by OrderRail for wholesale orders
 2. TxProof as a bounded systems and failure-testing project
 3. Maintainer-merged Turso and CrossHair contributions
 4. Java backend work, independent engineering history, toolkit, and education

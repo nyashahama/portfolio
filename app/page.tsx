@@ -10,8 +10,11 @@ import EducationSection from "@/components/sections/EducationSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/Footer";
 import SceneBoundary from "@/components/immersive/SceneBoundary";
+import { PORTFOLIO } from "@/lib/data";
 
 export default function Home() {
+  const featuredProducts = PORTFOLIO.projects.filter((project) => project.featured).slice(0, 2);
+
   return (
     <main className="portfolio-page">
       <SceneBoundary />
@@ -19,8 +22,12 @@ export default function Home() {
       <HeroSection />
       <section className="evidence-rail" aria-label="Start with the evidence">
         <p>SELECTED EVIDENCE <span aria-hidden="true">↘</span></p>
-        <Link href="/work/clinicpulse"><small>01 / PRODUCT</small><strong>Offline reporting</strong></Link>
-        <Link href="/work/stratahq"><small>02 / PRODUCT</small><strong>Payment review</strong></Link>
+        {featuredProducts.map((project) => (
+          <Link key={project.slug} href={`/work/${project.slug}`}>
+            <small>{project.id} / {project.status.toUpperCase()}</small>
+            <strong>{project.name}</strong>
+          </Link>
+        ))}
         <Link href="/work/tx-proof"><small>03 / SYSTEMS</small><strong>Replayable failures</strong></Link>
         <a href="#open-source"><small>04 / UPSTREAM</small><strong>Maintainer-merged code</strong></a>
       </section>

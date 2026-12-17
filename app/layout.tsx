@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Nyasha Hama | Software Engineer — Product & Backend",
   description:
-    "Product and backend engineer. I own CaseBaton, theatre coordination for private hospitals, DuctDelta, field diagnosis for HVAC/R technicians, and OrderRail, wholesale order intake.",
+    "Product and backend engineer in Cape Town. I launched CaseBaton for hospital theatre teams and DuctDelta for HVAC/R technicians. I also built OrderRail.",
   keywords: [
     "Nyasha Hama",
     "Software Engineer",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nyasha Hama | Software Engineer — Product & Backend",
     description:
-      "Products I own end to end: CaseBaton, DuctDelta and OrderRail, plus correctness work across TxProof, Turso and CrossHair.",
+      "I launched CaseBaton for hospital theatre teams and DuctDelta for HVAC/R technicians. Explore both projects, OrderRail and my open-source work.",
     url: "/",
     siteName: "Nyasha Hama",
     type: "website",

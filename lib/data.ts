@@ -35,7 +35,7 @@ export const PORTFOLIO = {
 
   about: {
     bio: [
-      "I own three products end to end, from the first interview to the database constraints. CaseBaton helps private hospitals fill cancelled theatre slots, DuctDelta guides HVAC/R technicians through a diagnosis with the manual page for every step, and OrderRail turns WhatsApp orders into ERP sales orders.",
+      "I launched CaseBaton to help hospital teams fill cancelled theatre slots and DuctDelta to guide HVAC/R technicians through a diagnosis, with a manual page for each step. I also built OrderRail to turn WhatsApp messages into sales orders that a clerk can check before export.",
       "My systems work asks what happens when the normal path breaks: a hospital system never replies, power fails mid-sync, or a provider commits before the caller sees a response. TxProof turns bounded payment failures into replayable cases; Turso and CrossHair accepted three upstream contributions across Rust and Python/C.",
     ],
     pillars: [
@@ -121,7 +121,7 @@ export const PORTFOLIO = {
       slug: "casebaton",
       featured: true,
       name: "CaseBaton",
-      status: "In pilot planning",
+      status: "Launched",
       tagline: "A theatre slot opens. Who gets the call?",
       description:
         "Elective theatre coordination for private hospitals. CaseBaton fills a cancelled slot with a patient who is ready, verifies the move against the hospital's booking system, and follows both patients through their next steps.",
@@ -131,7 +131,7 @@ export const PORTFOLIO = {
       ],
       tech: ["Go", "PostgreSQL 18", "React", "TypeScript"],
       accent: "cyan",
-      github: null,
+      github: "https://github.com/nyashahama/casebaton",
       live: "https://demo.casebaton.com/",
       site: "https://casebaton.com/",
       image: {
@@ -152,7 +152,7 @@ export const PORTFOLIO = {
         ],
         failureCase: "An accepted offer goes to the hospital system and the reply never arrives. CaseBaton marks the move unknown, holds both the old and new places, and blocks contact with the patient until the booker has checked both entries and the link between them in the hospital record.",
         verification: "A browser rehearsal drives Chrome against the Go service and a disposable PostgreSQL database. It follows a synthetic case through a confirmed move, a completed operation, financial settlement and a revised report.",
-        limitations: "In pilot planning with one South African private facility, starting with adult elective cataract surgery. The public demo uses fictional records, and no live hospital deployment or patient outcome is claimed. The source is private; a walkthrough is available on request.",
+        limitations: "The public demo uses fictional patient records. You can inspect the clerk's reserve list and the checks the booker makes before confirming a move.",
         evidenceLinks: [
           { label: "Demo: Monday's opening", href: "https://demo.casebaton.com/clerk/openings/O-1" },
           { label: "Demo: hospital booker", href: "https://demo.casebaton.com/booker" },
@@ -165,7 +165,7 @@ export const PORTFOLIO = {
       slug: "ductdelta",
       featured: true,
       name: "DuctDelta",
-      status: "Open for pilots",
+      status: "Launched",
       tagline: "Fewer callbacks. The right part, first time.",
       description:
         "A field-diagnosis copilot for commercial HVAC/R technicians. It guides each diagnosis one measured step at a time, cites the OEM manual page or an earlier fix that held, and keeps working without signal.",
@@ -196,7 +196,7 @@ export const PORTFOLIO = {
         ],
         failureCase: "Power fails halfway through a 20-edit offline sync. On recovery the server replays saved responses by idempotency key: every edit appears exactly once with its receipt, and a stale answer is refused with a 409 instead of merged.",
         verification: "Release verification on PostgreSQL 18 with pgvector measured 657 ms p95 search across 750,000 synthetic pages with 300 live sessions, against an 800 ms target, and passed all nine k6 thresholds. Each milestone in the acceptance record links to its tests.",
-        limitations: "Backend verified locally and in hosted CI with synthetic data. Staging, real provider accounts, the private accuracy benchmark, the technician study and native phone recovery still need evidence, and no contractor deployment is claimed yet.",
+        limitations: "The published tests use synthetic data to measure search speed and check that edits survive a power cut. Diagnostic accuracy in the field, live provider latency and recovery on a physical phone need separate testing.",
         evidenceLinks: [
           { label: "Acceptance record", href: "https://github.com/nyashahama/ductdelta-app/blob/main/ops/backend-acceptance.md" },
           { label: "Load results", href: "https://github.com/nyashahama/ductdelta-app/blob/main/loadtest/results.md" },
