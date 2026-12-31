@@ -173,7 +173,7 @@ export const PORTFOLIO = {
         "Built a mobile app that guides technicians through a diagnosis one reading at a time. Each AI-generated step cites a manual page or a previous repair, and safety notes come first.",
         "Cut power to a test VM halfway through a 20-edit offline sync. After recovery, every edit appeared exactly once with its receipt.",
       ],
-      tech: ["Go", "PostgreSQL 18", "pgvector", "React Native"],
+      tech: ["Go", "PostgreSQL 18", "pgvector", "SwiftUI", "Jetpack Compose"],
       accent: "green",
       github: "https://github.com/nyashahama/ductdelta-app",
       live: null,
@@ -187,7 +187,7 @@ export const PORTFOLIO = {
       },
       caseStudy: {
         problem: "Commercial HVAC/R callbacks are expensive. A technician on a roof with no signal guesses at a fault, orders the wrong part, and the unit fails again. Manuals run to hundreds of pages, and the best technician's judgment isn't in every van.",
-        role: "Product design, the Go server and River workers, the PostgreSQL and pgvector schema, the Expo field app, and the operations and acceptance record.",
+        role: "Product design, the Go server and River workers, the PostgreSQL and pgvector schema, the native SwiftUI and Jetpack Compose field apps, and the operations and acceptance record.",
         constraints: "Readings are captured offline and must sync exactly once. Every diagnostic claim needs a source a technician can check. Search has to stay fast across hundreds of thousands of manual pages, and tenant data can never cross.",
         decisions: [
           "Store each diagnosis as append-only events with a cached reducer state, so offline replay and recovery rebuild the same session.",
